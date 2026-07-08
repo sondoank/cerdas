@@ -1,0 +1,260 @@
+Cetak Semua?
+Anda tidak memilih aset apapun. Cetak SEMUA label?
+Ya, Cetak Semua
+Batal
+Oops!
+Mohon isi Nama, Kategori, Harga Beli, dan Umur Ekonomis terlebih dahulu agar AI bisa memprediksi dengan akurat.
+Tanya Asisten AI? 🤖
+Fitur kalkulasi otomatis ini akan memotong saldo Anda sebesar Rp 100. Lanjutkan proses?
+Ya, Hitung (Rp 100)
+Batal
+Prediksi AI Berhasil 🤖
+Nilai residu berhasil diestimasi.
+Gagal!
+Terjadi kesalahan: 
+Berhasil
+Aset berhasil diperbarui
+Oops!
+Gagal menyimpan data.
+Berhasil
+Aset berhasil didaftarkan
+Hapus Aset?
+Data yang dihapus tidak bisa dikembalikan!
+Ya, hapus!
+Batal
+Terhapus!
+Aset berhasil dihapus.
+AI Auto-Fill (Scan Nota) 🤖
+Fitur ini akan memotong saldo Anda sebesar Rp 150. Lanjutkan pemindaian?
+Ya, Scan (Rp 150)
+Batal
+Berhasil
+AI berhasil mengekstrak data dari nota.
+Gagal memindai nota.
+Error
+Berhasil
+Penyerahan aset berhasil dicatat.
+Berhasil
+Riwayat servis berhasil dicatat.
+Tanya AI: Harga Pasar? 🤖
+Fitur ini memotong saldo Rp 100 untuk menganalisa harga pasar sekunder saat ini. Lanjutkan?
+Ya, Cek (Rp 100)
+Estimasi Harga Pasar (AI)
+Gagal memprediksi harga pasar.
+Error
+Tanya AI: Kapan Servis? 🤖
+Fitur Predictive Maintenance ini memotong saldo Rp 150. AI akan menganalisa riwayat aset ini. Lanjut?
+Ya, Prediksi (Rp 150)
+AI Predictive Maintenance
+Gagal memprediksi maintenance.
+Error
+Estimasi Nilai Aset
+Manajemen Aset
+Sistem Manajemen Aset
+Dashboard
+Manajemen Aset
+Dashboard
+Data Aset
+Serah Terima
+Perawatan Servis
+Pengaturan
+Total Aset Aktif
+Perlu Perawatan
+Kondisi Baik
+Nilai Depresiasi
+Prediksi Penyusutan Nilai Aset (12 Bulan Kedepan)
+EDUKASI & PANDUAN
+Panduan Lengkap Dashboard
+Pelajari fungsi dari setiap elemen di halaman pusat kendali ini.
+Sembunyikan
+Tampilkan
+Dashboard (Beranda Utama) dari Sistem Manajemen Aset.
+Ibarat kokpit sebuah pesawat, halaman ini dirancang sebagai "Pusat Kendali Visual" agar Anda (atau pihak manajemen) bisa mengetahui kondisi seluruh aset perusahaan secara instan hanya dalam satu kedipan mata, tanpa perlu membuka data satu per satu.
+Berikut adalah rincian fungsi dari masing-masing bagian di halaman ini:
+1. Menu Navigasi Tab (Bagian Atas)
+Ini adalah pintu masuk ke berbagai fitur spesifik terkait aset.
+Dashboard (Sedang Aktif):
+Halaman ringkasan yang sedang Anda lihat sekarang.
+Manajemen Aset:
+Tempat Anda mendata, menambah, mengedit, menghapus, serta mencetak label QR Code/Barcode untuk barang-barang inventaris.
+Serah Terima:
+Fitur untuk mencatat "siapa meminjam/membawa apa". Sangat berguna untuk melacak jejak jika ada karyawan yang dipinjamkan laptop atau kendaraan kantor.
+Perawatan (Servis):
+Fitur untuk mencatat jadwal servis berkala atau riwayat perbaikan (misalnya: AC yang dicuci rutin atau mobil yang ganti oli).
+Pengaturan:
+Tempat mengatur konfigurasi bawaan modul aset ini.
+2. Kartu Indikator Utama / KPI (4 Kotak Warna-Warni)
+Kotak-kotak ini menyajikan rangkuman angka (statistik riil) dari data aset Anda saat ini:
+TOTAL ASET AKTIF (Angka: 9):
+Menunjukkan bahwa saat ini perusahaan Anda memiliki total 9 unit barang yang tercatat secara resmi di dalam sistem.
+PERLU PERAWATAN (Angka: 0):
+Ini adalah indikator peringatan (warning). Sistem mendeteksi bahwa saat ini tidak ada barang yang butuh diservis atau rusak. Jika ada barang yang jadwal servisnya sudah lewat atau dilaporkan rusak, angkanya akan bertambah dan berubah menjadi peringatan agar Anda segera bertindak.
+KONDISI BAIK (Angka: 8):
+Menandakan bahwa dari total aset yang ada, 8 di antaranya dalam keadaan prima dan siap digunakan untuk operasional. (Catatan: Karena total aset ada 9, ini mungkin berarti ada 1 aset yang statusnya sedang dipinjam, hilang, atau status lainnya selain "Baik").
+NILAI DEPRESIASI (Angka: Rp 3.0Jt):
+Ini adalah indikator keuangan. Menunjukkan total kerugian nilai jual dari seluruh aset Anda saat ini akibat penyusutan harga/umur pakai.
+3. Grafik Prediksi Penyusutan Nilai Aset
+Grafik garis menurun berwarna biru muda ini adalah fitur pintar (analytics) untuk membantu perusahaan dalam merencanakan keuangan (budgeting).
+Fungsinya:
+Sistem secara otomatis menghitung dan meramalkan bagaimana harga jual atau nilai buku aset Anda akan merosot dalam 12 bulan ke depan.
+Cara Membacanya:
+Anda bisa melihat garisnya perlahan turun dari kisaran Rp 24 Juta (di bulan September) terus merosot hingga bulan-bulan berikutnya. Hal ini wajar karena barang seperti komputer atau mesin tentu harganya akan semakin turun seiring berjalannya waktu.
+Manfaatnya:
+Grafik ini sangat disukai oleh bagian Keuangan/Akuntansi karena mereka bisa bersiap-siap menyiapkan dana cadangan jika sewaktu-waktu umur ekonomis aset habis dan butuh dibelikan yang baru.
+Singkatnya, halaman ini merangkum
+"Berapa aset kita? Bagaimana kondisinya? Dan bagaimana nilai uangnya saat ini?"
+tanpa membuat Anda pusing membaca tabel yang panjang.
+Daftar Aset Perusahaan
+Daftarkan Aset
+Cetak Label
+Baris
+Baris
+Baris
+Baris
+Baris
+Semua Kategori
+Semua Kategori
+Elektronik
+Kendaraan
+Furnitur
+Mesin & Alat Berat
+Bangunan
+Lainnya
+Semua Kondisi
+Semua Kondisi
+Baik
+Perlu Perbaikan
+Rusak
+Hilang
+Cari nama / kode aset...
+Tidak ada data aset
+Daftarkan aset tetap bisnis Anda untuk pencatatan nilai dan depresiasi berkala.
+Kode
+Nama Aset
+Kategori
+Tgl Beli
+Harga Beli
+Estimasi Nilai Terkini
+Kondisi
+Status Garansi
+Status Audit
+Aksi
+Ada
+Hilang
+Belum Audit
+Serahkan Aset (Assignment)
+Catat Servis (Maintenance)
+Tanya AI: Harga Pasar Saat Ini
+Lihat Detail
+Edit
+Hapus
+Riwayat Serah Terima Aset
+Aset
+Diserahkan Kepada
+Tgl Serah
+Tgl Kembali
+Catatan
+Masih Dipakai
+Belum ada data serah terima.
+Riwayat Perawatan & Servis
+Aset
+Tanggal Servis
+Deskripsi Perbaikan
+Biaya
+Catatan Tambahan
+Belum ada riwayat servis.
+Pengaturan Manajemen Aset
+Panduan Registrasi
+1. Informasi Dasar
+2. Penilaian & Depresiasi
+3. Dokumen & Foto
+4. Penempatan
+Edit Data Aset
+Registrasi Aset Baru
+Perbarui rincian dan nilai aset saat ini.
+Daftarkan aset perusahaan untuk dilacak nilai depresiasinya.
+Panduan Form
+Informasi Dasar
+Memindai AI...
+AI Auto-Fill (Scan Nota)
+Nama Aset
+Contoh: Macbook Pro M2
+Jumlah (Qty)
+Sistem akan otomatis menggandakan aset ini sesuai jumlah yang diinputkan.
+Kategori
+Pilih atau ketik kategori baru untuk aset Anda.
+Pilih atau ketik kategori...
+Tanggal Beli
+Tgl
+Bulan
+Jan
+Feb
+Mar
+Apr
+Mei
+Jun
+Jul
+Agu
+Sep
+Okt
+Nov
+Des
+Tahun
+Kondisi Fisik
+Kondisi aktual aset saat ini di lapangan.
+Baik
+Perlu Perawatan
+Rusak
+Hilang
+Penilaian & Depresiasi
+Harga Beli (Rp)
+Garansi (Opsional)
+Mis: 12
+Bulan
+Umur Aset
+Berapa bulan aset ini diperkirakan dapat digunakan? (Misal: 4 Tahun = 48 Bulan)
+Mis: 48
+Bulan
+Nilai Residu
+Perkiraan harga jual/sisa aset saat masa pakainya habis. Isi 0 jika aset akan tak bernilai.
+Hitung AI
+Dibantu AI berdasarkan kategori & umur ekonomis.
+DOKUMEN & FOTO
+(Opsional)
+Foto Fisik Aset
+Pilih Foto Aset
+Ganti Foto
+Nota / Invoice
+Pilih Nota/PDF
+Ganti Nota
+File PDF Terpilih
+Ganti File
+Lokasi & Penempatan
+Penanggung Jawab
+Nama Karyawan atau Departemen
+Catatan Tambahan
+Spesifikasi, serial number, lokasi fisik, dsb...
+Batal
+Simpan Perubahan
+Daftarkan Aset
+Serahkan Aset
+Penanggung Jawab Baru
+Contoh: Budi Santoso
+Tanggal Diserahkan
+Catatan / Kondisi Saat Diserahkan
+Batal
+Simpan Penyerahan
+Catat Servis / Maintenance
+Menganalisa AI...
+Tanya AI: Prediksi Kerusakan
+Tanggal Servis
+Deskripsi Perbaikan
+Contoh: Ganti Oli & Kampas Rem
+Biaya (Rp)
+Update Kondisi Aset (Opsional)
+-- Biarkan Kondisi Saat Ini --
+Baik
+Perlu Perawatan
+Rusak
+Batal
+Simpan Servis

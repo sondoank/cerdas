@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import './css/route.css';
+
+/* Ant Design Global Fixes */
+.ant-pagination-options .ant-select {
+}
+.ant-pagination-options .ant-select-selector {
+}
+
+/* Toko Pintar Global Styles */
+div.swal2-popup {
+    border-radius: 16px !important;
+    border: none !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+}
+div.swal2-popup .swal2-title {
+    font-size: 1.25rem !important;
+    color: #1f2937 !important;
+}
+div.swal2-popup .swal2-confirm {
+    background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%) !important;
+    border: none !important;
+    border-radius: 50rem !important;
+    padding: 10px 24px !important;
+    font-weight: bold !important;
+}
+div.swal2-popup .swal2-cancel {
+    background: #e5e7eb !important;
+    color: #4b5563 !important;
+    border: none !important;
+    border-radius: 50rem !important;
+    padding: 10px 24px !important;
+    font-weight: bold !important;
+}
+
+/* Hilangkan up/down arrows di input type="number" */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Override Bootstrap Primary Color for Toko Pintar */
+.btn-primary, .bg-primary, .badge.bg-primary {
+    background-color: #7c3aed !important;
+    border-color: #7c3aed !important;
+}
+.text-primary {
+    color: #7c3aed !important;
+}
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: #6d28d9 !important;
+    border-color: #6d28d9 !important;
+}
+.btn-outline-primary {
+    color: #7c3aed !important;
+    border-color: #7c3aed !important;
+}
+.btn-outline-primary:hover {
+    background-color: #7c3aed !important;
+    color: #ffffff !important;
+}
+
+/* Inventory Custom Theme */
+.text-inv-primary { color: #059669 !important; }
+.bg-inv-primary { background-color: #059669 !important; }
+.bg-inv-subtle { background-color: #d1fae5 !important; color: #065f46 !important; }
+.btn-inv-gradient {
+    background: linear-gradient(135deg, #059669, #10b981) !important;
+    color: white !important;
+    border: none !important;
+}
+.btn-inv-gradient:hover {
+    background: linear-gradient(135deg, #047857, #059669) !important;
+    color: white !important;
+}
+.btn-outline-inv {
+    border-color: #10b981 !important;
+    color: #059669 !important;
+}
+.btn-outline-inv:hover {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+}
+
+/* Global Hide Scrollbar Utility */
+.hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+.hide-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+}

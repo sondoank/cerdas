@@ -1,0 +1,11 @@
+{
+    "name": "Pakets",
+    "alias": "pakets",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Pakets\\Providers\\PaketsServiceProvider"
+    ],
+    "files": []
+}

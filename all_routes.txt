@@ -1,0 +1,21 @@
+
+   ValueError 
+
+  str_repeat(): Argument #2 ($times) must be greater than or equal to 0
+
+  at vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php:455
+    451▕         $routeCountText = 'Showing ['.$routes->count().'] routes';
+    452▕ 
+    453▕         $offset = $terminalWidth - mb_strlen($routeCountText) - 2;
+    454▕ 
+  ➜ 455▕         $spaces = str_repeat(' ', $offset);
+    456▕ 
+    457▕         return $spaces.'Showing ['.$routes->count().'] routes';
+    458▕     }
+    459▕
+
+      [2m+17 vendor frames [22m
+
+  18  artisan:13
+      Illuminate\Foundation\Application::handleCommand()
+

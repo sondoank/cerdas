@@ -1,0 +1,23 @@
+npm warn config init.module Use `--init-module` instead.
+
+> build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 70 modules transformed.
+x Build failed in 2.82s
+error during build:
+[vite:vue] [plugin vite:vue] Modules/Landingpage/Pages/TokoPintar/Dashboard.vue (101:49): Duplicate attribute.
+file: /www/wwwroot/aiwhat.in/aiweb/Modules/Landingpage/Pages/TokoPintar/Dashboard.vue:101:49
+SyntaxError: [plugin vite:vue] Modules/Landingpage/Pages/TokoPintar/Dashboard.vue (101:49): Duplicate attribute.
+    at createCompilerError (/www/wwwroot/aiwhat.in/aiweb/node_modules/@vue/compiler-core/dist/compiler-core.cjs.prod.js:1360:17)
+    at emitError (/www/wwwroot/aiwhat.in/aiweb/node_modules/@vue/compiler-core/dist/compiler-core.cjs.prod.js:2915:5)
+    at Object.onattribnameend (/www/wwwroot/aiwhat.in/aiweb/node_modules/@vue/compiler-core/dist/compiler-core.cjs.prod.js:2422:7)
+    at Tokenizer.handleAttrNameEnd (/www/wwwroot/aiwhat.in/aiweb/node_modules/@vue/compiler-core/dist/compiler-core.cjs.prod.js:912:14)
+    at Tokenizer.stateInAttrName (/www/wwwroot/aiwhat.in/aiweb/node_modules/@vue/compiler-core/dist/compiler-core.cjs.prod.js:852:12)
+    at Tokenizer.parse (/www/wwwroot/aiwhat.in/aiweb/node_modules/@vue/compiler-core/dist/compiler-core.cjs.prod.js:1103:16)
+    at Object.baseParse (/www/wwwroot/aiwhat.in/aiweb/node_modules/@vue/compiler-core/dist/compiler-core.cjs.prod.js:2947:13)
+    at Object.parse (/www/wwwroot/aiwhat.in/aiweb/node_modules/@vue/compiler-dom/dist/compiler-dom.cjs.prod.js:662:23)
+    at Object.parse$1 [as parse] (/www/wwwroot/aiwhat.in/aiweb/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:1794:24)
+    at createDescriptor (file:///www/wwwroot/aiwhat.in/aiweb/node_modules/@vitejs/plugin-vue/dist/index.mjs:71:43)

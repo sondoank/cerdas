@@ -1,0 +1,7 @@
+--- routes/web.php
++++ routes/web.php
+@@ -70,6 +70,8 @@
+     Route::post('/pos/api/kitchen/{kitchenToken}/status', [PosController::class, 'updateKitchenOrderStatus'])->name('pos.kitchen.api.status');
++
++    Route::post('/pos/api/customer/check', [PosController::class, 'checkCustomerByPhone'])->name('pos.customer.check');
+ });

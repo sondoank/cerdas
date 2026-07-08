@@ -1,0 +1,272 @@
+<script setup>
+import InventoryTabs from './Components/InventoryTabs.vue';
+import { Head, Link, useForm } from "@inertiajs/vue3";
+import MainLayout from '@/Layouts/MainLayout.vue';
+import VueFeather from 'vue-feather';
+import { defineProps, ref } from 'vue';
+
+const props = defineProps({
+    products: Object
+});
+
+const isSyncModalOpen = ref(false);
+const isSyncing = ref(false);
+
+const syncForm = useForm({});
+
+const openSyncModal = () => {
+    isSyncModalOpen.value = true;
+};
+
+const closeSyncModal = () => {
+    if(!isSyncing.value) {
+        isSyncModalOpen.value = false;
+    }
+};
+
+const confirmSync = () => {
+    isSyncing.value = true;
+    syncForm.post('/inventory/sync-ads', {
+        preserveScroll: true,
+        onSuccess: () => {
+            isSyncing.value = false;
+            closeSyncModal();
+            // Assuming Swal is available globally
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: __('Berhasil!'),
+                    text: __('Katalog produk berhasil disinkronisasi ke otak AI (ADS).'),
+                    icon: 'success',
+                    confirmButtonColor: '#3085d6'
+                });
+            }
+        },
+        onError: () => {
+            isSyncing.value = false;
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: __('Gagal'),
+                    text: __('Terjadi kesalahan saat sinkronisasi.'),
+                    icon: 'error',
+                });
+            }
+        }
+    });
+};
+</script>
+
+<template>
+    <MainLayout></MainLayout>
+    <div class="page-wrapper">
+        <div class="content container-fluid">
+        <Head :title="__('Daftar Produk Inventori')" />
+            <!-- Horizontal Tabs -->
+            <InventoryTabs />
+
+
+        <div class="page-header mb-4">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title fw-bold text-dark">{{ __('Daftar Produk') }}</h3>
+                    <ul class="breadcrumb border-0 p-0 m-0 bg-transparent">
+                        <li class="breadcrumb-item"><a href="/dashboard" class="text-muted">{{ __('Dashboard') }}</a></li>
+                        <li class="breadcrumb-item"><a href="/inventory" class="text-muted">{{ __('Inventori') }}</a></li>
+                        <li class="breadcrumb-item active text-inv-primary">{{ __('Produk') }}</li>
+                    </ul>
+                </div>
+                <div class="col-auto">
+                    <div class="d-flex gap-2">
+                        <button @click="openSyncModal" class="btn btn-ads-sync rounded-pill px-4 shadow-sm d-flex align-items-center transition-all hover-translate-y text-white fw-bold border-0" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">
+                            <vue-feather type="cpu" size="18" class="me-2 text-white"></vue-feather>
+                            {{ __('Sync to ADS') }}
+                        </button>
+                        <button class="btn rounded-pill px-4 shadow-sm d-flex align-items-center transition-all hover-translate-y text-white fw-bold border-0" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">
+                            <vue-feather type="plus" size="18" class="me-2 text-white"></vue-feather>
+                            {{ __('Tambah Produk') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card border-0 shadow-sm rounded-4 bg-white">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead style="border-bottom: 2px solid #d1fae5;">
+                                    <tr style="--bs-table-bg: #ecfdf5; background-color: #ecfdf5;">
+                                        <th class="ps-4 text-uppercase small fw-bold py-3" style="background-color: #ecfdf5; color: #065f46; border-bottom: none;">{{ __('Nama Produk') }}</th>
+                                        <th class="text-uppercase small fw-bold py-3" style="background-color: #ecfdf5; color: #065f46; border-bottom: none;">{{ __('SKU') }}</th>
+                                        <th class="text-uppercase small fw-bold py-3" style="background-color: #ecfdf5; color: #065f46; border-bottom: none;">{{ __('Kategori') }}</th>
+                                        <th class="text-uppercase small fw-bold py-3" style="background-color: #ecfdf5; color: #065f46; border-bottom: none;">{{ __('Harga') }}</th>
+                                        <th class="text-uppercase small fw-bold py-3" style="background-color: #ecfdf5; color: #065f46; border-bottom: none;">{{ __('Stok') }}</th>
+                                        <th class="text-uppercase small fw-bold py-3" style="background-color: #ecfdf5; color: #065f46; border-bottom: none;">{{ __('Status') }}</th>
+                                        <th class="pe-4 text-end text-uppercase small fw-bold py-3" style="background-color: #ecfdf5; color: #065f46; border-bottom: none;">{{ __('Aksi') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template v-if="products.data && products.data.length > 0">
+                                        <tr v-for="product in products.data" :key="product.id" class="transition-all">
+                                            <td class="ps-4 py-3">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="avatar rounded-3 p-2 me-3 d-flex align-items-center justify-content-center" style="background-color: #d1fae5; color: #059669;">
+                                                        <vue-feather type="package" size="20"></vue-feather>
+                                                    </div>
+                                                    <div>
+                                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                                            <h6 class="fw-bold text-dark mb-0">{{ product.name }}</h6>
+                                                            <span v-if="product.is_visible_to_ai" class="badge rounded-pill px-2 py-1 d-flex align-items-center" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: white; font-size: 10px;">
+                                                                <vue-feather type="cpu" size="10" class="me-1"></vue-feather> AI Sync
+                                                            </span>
+                                                        </div>
+                                                        <span class="text-muted small">{{ product.description || __('Tidak ada deskripsi') }}</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-dark fw-medium">{{ product.sku || '-' }}</td>
+                                            <td class="text-dark">{{ product.category ? product.category.name : '-' }}</td>
+                                            <td class="text-dark fw-bold">Rp {{ new Intl.NumberFormat('id-ID').format(product.price) }}</td>
+                                            <td class="text-dark">{{ product.stock }} {{ product.unit || __('Unit') }}</td>
+                                            <td>
+                                                <span v-if="product.stock <= product.min_stock" class="badge bg-danger-subtle text-danger px-3 py-1 rounded-pill small fw-bold">{{ __('Stok Menipis') }}</span>
+                                                <span v-else class="badge bg-success-subtle text-success px-3 py-1 rounded-pill small fw-bold">{{ __('Aman') }}</span>
+                                            </td>
+                                            <td class="pe-4 text-end">
+                                                <div class="d-flex justify-content-end gap-2">
+                                                    <button class="btn btn-icon btn-light rounded-circle p-2 border" :title="__('Edit')">
+                                                        <vue-feather type="edit-2" size="14" class="text-muted"></vue-feather>
+                                                    </button>
+                                                    <button class="btn btn-icon btn-light rounded-circle p-2 border text-danger" :title="__('Hapus')">
+                                                        <vue-feather type="trash-2" size="14"></vue-feather>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                    <tr v-else>
+                                        <td colspan="7" class="text-center py-5 text-muted">
+                                            <div class="opacity-25 mb-3">
+                                                <vue-feather type="inbox" size="48"></vue-feather>
+                                            </div>
+                                            <p class="mb-0 small">{{ __('Belum ada produk terdaftar.') }}</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Sync Modal -->
+        <div v-if="isSyncModalOpen" class="modal-backdrop-custom d-flex align-items-center justify-content-center z-index-modal">
+            <div class="modal-dialog-custom zoom-in-animation">
+                <div class="modal-content-custom bg-white overflow-hidden shadow-lg position-relative border-0 rounded-4">
+                    <!-- Glowing Background effect -->
+                    <div class="ads-glow position-absolute top-0 start-50 translate-middle-x"></div>
+                    
+                    <div class="modal-body text-center p-5 position-relative z-1">
+                        <div class="icon-box-custom mx-auto mb-4 d-flex align-items-center justify-content-center rounded-circle" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%); width: 80px; height: 80px;">
+                            <vue-feather type="database" size="32" class="text-indigo pulse-animation"></vue-feather>
+                        </div>
+                        <h4 class="fw-bold text-dark mb-2">{{ __('Sinkronisasi Inventori ke Otak AI') }}</h4>
+                        <p class="text-muted mb-4 px-3">
+                            {{ __('Semua data produk, harga, dan stok yang ada di halaman ini akan diunggah (sync) ke AI Data Source (ADS).') }}<br/>
+                            <span class="text-inv-primary small fw-medium mt-2 d-block">
+                                <vue-feather type="info" size="14" class="me-1 align-middle"></vue-feather> 
+                                {{ __('AI akan menggunakan data terbaru ini untuk merespons pelanggan Anda secara akurat.') }}
+                            </span>
+                        </p>
+                        
+                        <div class="d-flex justify-content-center gap-3 mt-4">
+                            <button @click="closeSyncModal" :disabled="isSyncing" class="btn btn-light rounded-pill px-5 fw-medium text-secondary hover-bg-gray">
+                                {{ __('Batal') }}
+                            </button>
+                            <button @click="confirmSync" :disabled="isSyncing" class="btn btn-ads-sync rounded-pill px-5 fw-bold text-white border-0 shadow-sm d-flex align-items-center" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">
+                                <span v-if="isSyncing" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                <vue-feather v-else type="refresh-cw" size="18" class="me-2"></vue-feather>
+                                {{ isSyncing ? __('Menyinkronkan...') : __('Ya, Sinkronkan Sekarang') }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        </div>
+    </div>
+</template>
+
+<style scoped>
+.avatar {
+    width: 40px;
+    height: 40px;
+}
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.hover-translate-y:hover {
+    transform: translateY(-3px);
+}
+.transition-all {
+    transition: all 0.2s ease-in-out;
+}
+
+/* Modal Custom Styles */
+.modal-backdrop-custom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+}
+.z-index-modal {
+    z-index: 1050;
+}
+.modal-dialog-custom {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+}
+.zoom-in-animation {
+    animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes zoomIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+}
+.ads-glow {
+    width: 100%;
+    height: 100px;
+    background: radial-gradient(ellipse at top, rgba(5, 150, 105, 0.4), transparent 70%);
+    filter: blur(20px);
+    pointer-events: none;
+}
+.text-indigo {
+    color: #059669;
+}
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+.btn-ads-sync:hover {
+    box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.5) !important;
+    filter: brightness(1.1);
+}
+.hover-bg-gray:hover {
+    background-color: #f1f5f9 !important;
+}
+</style>

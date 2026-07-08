@@ -1,0 +1,241 @@
+620 const getCompletedCount = (schedule) => {
+621     if (!schedule.visits) return 0;
+622     return schedule.visits.filter(v => v.status === 'completed').length;
+623 };
+624 </script>
+625 
+626 <template>
+627     <Head :title="t('DataJelajah.map_page.head_title')" />
+628     <div class="page-wrapper dashboard-modern" style="padding-bottom: 0 !important; padding-left: 0 !important; padding-right: 0 !important; overflow: hidden !important;">
+629         <div class="d-flex h-100 flex-column flex-lg-row position-relative" style="min-height: calc(100vh - 60px);">
+630             <!-- Map Container Area -->
+631             <div class="flex-grow-1 position-relative h-100 min-vh-50">
+632                 <div id="leaflet-map-canvas" class="w-100 h-100 position-absolute top-0 bottom-0 start-0 end-0"></div>
+633                 
+634                 <!-- Overlay Floating Page Info Card -->
+635                 <div class="position-absolute top-0 start-0 m-3 z-3 bg-glass p-3 rounded-4 shadow-sm border border-light-2 max-w-sm d-none d-sm-block">
+636                     <h5 class="fw-bold text-gradient mb-1">{{ t('DataJelajah.map_page.page_title') }}</h5>
+637                     <p class="text-muted small mb-0">{{ t('DataJelajah.map_page.page_subtitle') }}</p>
+638                 </div>
+639             </div>
+640 
+641             <!-- Sidebar Control Panel -->
+642             <div class="map-sidebar bg-glass border-start border-light-2 d-flex flex-column z-3">
+643                 <!-- Sidebar Header -->
+644                 <div class="p-4 border-bottom border-light-2">
+645                     <div class="d-flex align-items-center justify-content-between mb-2">
+646                         <h4 class="fw-bold text-gradient mb-0">{{ t('DataJelajah.map_page.target_title') }}</h4>
+647                         <button v-if="selectedRouteIds.length > 0" @click="clearRouteSelection" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold d-flex align-items-center bg-white shadow-sm transition-all" style="font-size: 12px;">
+648                             <i class="feather feather-rotate-ccw me-1"></i> {{ t('DataJelajah.map_page.btn_reset') }}
+649                         </button>
+650                     </div>
+651                     <p class="text-muted small mb-3">{{ t('DataJelajah.map_page.target_subtitle') }}</p>
+652 
+653                     <!-- Tab Switcher -->
+654                     <div class="d-flex bg-slate-100 p-1 rounded-pill border border-slate-200 mb-2">
+655                         <button @click="activeTab = 'leads'" 
+656                                 :class="activeTab === 'leads' ? 'btn-gold shadow-sm text-white fw-bold' : 'text-slate-500'" 
+657                                 class="btn btn-sm flex-grow-1 border-0 py-2 rounded-pill text-center transition-all" 
+658                                 style="font-size: 13px;">
+659                             <i class="feather feather-map-pin me-1"></i> Kunjungan Baru
+660                         </button>
+661                         <button @click="activeTab = 'history'" 
+662                                 :class="activeTab === 'history' ? 'btn-gold shadow-sm text-white fw-bold' : 'text-slate-500'" 
+663                                 class="btn btn-sm flex-grow-1 border-0 py-2 rounded-pill text-center transition-all" 
+664                                 style="font-size: 13px;">
+665                             <i class="feather feather-clock me-1"></i> Riwayat Sesi
+666                         </button>
+667                     </div>
+668                 </div>
+669 
+670                 <!-- Sidebar Body (Places List / Sessions History) -->
+671                 <div class="flex-grow-1 overflow-y-auto p-4 d-flex flex-column gap-3">
+672                     
+673                     <!-- Leads / Kunjungan Baru Tab -->
+674                     <div v-if="activeTab === 'leads'" class="d-flex flex-column gap-3">
+675                         <!-- Loading state -->
+676                         <div v-if="isLoading" class="text-center py-5">
+677                             <div class="spinner-border text-gold" role="status">
+678                                 <span class="visually-hidden">{{ t('DataJelajah.map_page.loading') }}</span>
+679                             </div>
+680                         </div>
+681 
+682                         <div v-else-if="places.length === 0" class="py-4 px-2 animate__animated animate__fadeIn">
+683                             <div class="text-center mb-4">
+684                                 <div class="empty-icon mb-3"><i class="feather feather-map text-gold" style="font-size: 3rem;"></i></div>
+685                                 <h6 class="fw-bold text-slate-800">Peta Kanvas Kosong</h6>
+686                                 <p class="text-muted small px-3">{{ t('DataJelajah.map_page.empty_title') }}</p>
+687                             </div>
+688                         </div>
+689 
+690                         <!-- Ordered List of Generated Routes -->
+691                         <div v-else-if="orderedRoute.length > 0" class="animate__animated animate__fadeIn">
+692                             <RouteSummaryCard :totalPoints="orderedRoute.length" :totalDistance="totalDistance" :estimatedCost="estimatedCost" @export="exportRoute" @assign="openAssignModal" />
+693                             <RouteTimeline :orderedRoute="orderedRoute" @focus="focusMarker" @open-visit="openVisitPanel" />
+694                         </div>
+695 
+696                         <!-- Leads Picker View -->
+697                         <div v-else class="d-flex flex-column gap-2">
+698                             <!-- Section header -->
+699                             <div class="d-flex align-items-center justify-content-between mb-1">
+700                                 <div class="fw-semibold text-slate-700 small">
+701                                     <i class="feather feather-database me-1 text-muted" style="font-size:12px;"></i>
+702                                     {{ t('DataJelajah.map_page.list_title') }}
+703                                 </div>
+704                                 <span class="badge rounded-pill bg-soft-gold text-amber fw-bold px-2">{{ t('DataJelajah.map_page.list_prospect', { count: places.length }) }}</span>
+705                             </div>
+706 
+707                             <div v-for="p in places" :key="p.id"
+708                                  class="lead-card-item rounded-3 border cursor-pointer"
+709                                  :class="selectedRouteIds.includes(p.id) ? 'border-emerald selected-card' : 'border-light-2 bg-white'"
+710                                  @click="toggleRouteSelection(p.id)">
+711 
+712                                 <div class="d-flex align-items-stretch">
+713                                     <!-- Left accent bar + sequence number -->
+714                                     <div class="lead-card-accent d-flex align-items-center justify-content-center flex-shrink-0"
+715                                          :class="selectedRouteIds.includes(p.id) ? 'bg-emerald' : 'bg-light-3'">
+716                                         <span v-if="selectedRouteIds.includes(p.id)" class="text-white fw-bold" style="font-size:11px;">
+717                                             {{ selectedRouteIds.indexOf(p.id) + 1 }}
+718                                         </span>
+719                                         <i v-else class="feather feather-map-pin text-muted" style="font-size:11px;"></i>
+720                                     </div>
+721 
+722                                     <!-- Card body -->
+723                                     <div class="flex-grow-1 min-w-0 p-2 px-3">
+724                                         <div class="fw-bold text-truncate mb-1" style="font-size:13px; color:#1e293b;">{{ p.name }}</div>
+725                                         <div class="text-muted text-truncate mb-2" style="font-size:11px; line-height:1.4;">
+726                                             {{ p.address || '-' }}
+727                                         </div>
+728                                         <div class="d-flex align-items-center gap-2 flex-wrap">
+729                                             <span class="phone-badge">
+730                                                 <i class="feather feather-phone" style="font-size:10px; margin-right:3px;"></i>{{ p.phone || '-' }}
+731                                             </span>
+732                                             <span v-if="p.rating" class="rating-badge">
+733                                                 ★ {{ p.rating }}
+734                                             </span>
+735                                         </div>
+736                                     </div>
+737                                 </div>
+738                             </div>
+739                         </div>
+740                         
+741                         <!-- Guide section for Map -->
+742                         <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-slate-800 border-slate-700 mt-4 text-start">
+743                             <div class="card-header bg-slate-900 border-0 pt-4 px-4 d-flex justify-content-between align-items-center" style="cursor: pointer;" @click="showGuide = !showGuide">
+744                                 <div>
+745                                     <h5 class="fw-bold mb-0 text-gold">
+746                                         <i class="feather feather-help-circle me-2"></i> {{ t('DataJelajah.map_page.guide.title') }}
+747                                     </h5>
+748                                     <p class="text-slate-400 small mt-1 mb-0">{{ t('DataJelajah.map_page.guide.subtitle') }}</p>
+749                                 </div>
+750                                 <button class="btn btn-sm btn-outline-secondary border-0 text-slate-400 p-1">
+751                                     <i class="feather fs-4" :class="showGuide ? 'feather-chevron-up' : 'feather-chevron-down'"></i>
+752                                 </button>
+753                             </div>
+754                             <div v-show="showGuide" class="card-body px-4 pb-4 bg-slate-900 pt-4">
+755                                 <div class="row g-4">
+756                                     <div class="col-md-6 col-lg-3">
+757                                         <div class="p-3 rounded-4 h-100 bg-slate-800 border border-slate-700">
+758                                             <h6 class="fw-bold mb-2 text-white"><span class="badge bg-gold text-dark me-2 rounded-circle" style="width: 24px; height: 24px; padding: 0; line-height: 24px; display: inline-block; text-align: center;">1</span> {{ t('DataJelajah.map_page.guide.card1_title') }}</h6>
+759                                             <p class="small text-slate-400 mb-0">{{ t('DataJelajah.map_page.guide.card1_desc') }}</p>
+760                                         </div>
+761                                     </div>
+762                                     <div class="col-md-6 col-lg-3">
+763                                         <div class="p-3 rounded-4 h-100 bg-slate-800 border border-slate-700">
+764                                             <h6 class="fw-bold mb-2 text-white"><span class="badge bg-gold text-dark me-2 rounded-circle" style="width: 24px; height: 24px; padding: 0; line-height: 24px; display: inline-block; text-align: center;">2</span> {{ t('DataJelajah.map_page.guide.card2_title') }}</h6>
+765                                             <p class="small text-slate-400 mb-0">{{ t('DataJelajah.map_page.guide.card2_desc') }}</p>
+766                                         </div>
+767                                     </div>
+768                                     <div class="col-md-6 col-lg-3">
+769                                         <div class="p-3 rounded-4 h-100 bg-slate-800 border border-slate-700">
+770                                             <h6 class="fw-bold mb-2 text-white"><span class="badge bg-gold text-dark me-2 rounded-circle" style="width: 24px; height: 24px; padding: 0; line-height: 24px; display: inline-block; text-align: center;">3</span> {{ t('DataJelajah.map_page.guide.card3_title') }}</h6>
+771                                             <p class="small text-slate-400 mb-0">{{ t('DataJelajah.map_page.guide.card3_desc') }}</p>
+772                                         </div>
+773                                     </div>
+774                                     <div class="col-md-6 col-lg-3">
+775                                         <div class="p-3 rounded-4 h-100 bg-slate-800 border border-slate-700">
+776                                             <h6 class="fw-bold mb-2 text-white"><span class="badge bg-gold text-dark me-2 rounded-circle" style="width: 24px; height: 24px; padding: 0; line-height: 24px; display: inline-block; text-align: center;">4</span> {{ t('DataJelajah.map_page.guide.card4_title') }}</h6>
+777                                             <p class="small text-slate-400 mb-0">{{ t('DataJelajah.map_page.guide.card4_desc') }}</p>
+778                                         </div>
+779                                     </div>
+780                                 </div>
+781                             </div>
+782                         </div>
+783                     </div>
+784 
+785                     </div>
+786 
+787                     <!-- Riwayat Sesi Tab View -->
+788                     <div v-if="activeTab === 'history'" class="animate__animated animate__fadeIn d-flex flex-column gap-3">
+789                         <div v-if="isLoadingSchedules" class="text-center py-5">
+790                             <div class="spinner-border text-gold" role="status">
+791                                 <span class="visually-hidden">Memuat...</span>
+792                             </div>
+793                         </div>
+794 
+795                         <div v-else-if="visitSchedules.length === 0" class="text-center py-5">
+796                             <div class="empty-icon mb-3"><i class="feather feather-clock text-muted fs-1"></i></div>
+797                             <p class="text-muted small">Belum ada riwayat sesi kunjungan.</p>
+798                         </div>
+799 
+800                         <div v-else v-for="sch in visitSchedules" :key="sch.id" 
+801                              class="session-card rounded-4 border p-3 cursor-pointer transition-all position-relative"
+802                              :class="selectedSchedule && selectedSchedule.id === sch.id ? 'border-amber shadow-amber bg-glass-amber' : 'border-light-2 bg-white bg-glass'"
+803                              @click="viewScheduleOnMap(sch)">
+804                             
+805                             <div class="d-flex align-items-center justify-content-between mb-2">
+806                                 <span class="fw-bold text-slate-800 text-truncate me-2" style="font-size: 14px;">{{ sch.name }}</span>
+807                                 <span :class="getStatusBadgeClass(sch.status)" class="badge px-2 py-1 rounded-pill" style="font-size: 10px;">
+808                                     {{ getStatusLabel(sch.status) }}
+809                                 </span>
+810                             </div>
+811 
+812                             <div class="d-flex align-items-center text-muted mb-3" style="font-size: 11.5px;">
+813                                 <i class="feather feather-user me-1 text-gold"></i>
+814                                 <span class="fw-medium text-slate-700 me-2 text-truncate" style="max-width: 140px;">{{ sch.employee?.name || 'Karyawan' }}</span>
+815                                 <span class="mx-1">•</span>
+816                                 <i class="feather feather-calendar mx-1"></i>
+817                                 <span>{{ formatDate(sch.date) }}</span>
+818                             </div>
+819 
+820                             <!-- Progress Bar -->
+821                             <div class="mb-3">
+822                                 <div class="d-flex justify-content-between align-items-center mb-1 text-slate-600" style="font-size: 11px;">
+823                                     <span>Progress Kunjungan</span>
+824                                     <span class="fw-bold">{{ getCompletedCount(sch) }} / {{ sch.visits?.length || 0 }} Titik</span>
+825                                 </div>
+826                                 <div class="progress" style="height: 6px; border-radius: 10px; background-color: #f1f5f9;">
+827                                     <div class="progress-bar" role="progressbar" 
+828                                          :style="{ width: getScheduleProgress(sch) + '%' }" 
+829                                          :class="sch.status === 'completed' ? 'bg-emerald' : 'bg-gold'" 
+830                                          aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+831                                 </div>
+832                             </div>
+833 
+834                             <div class="d-flex align-items-center justify-content-between mt-2 pt-2 border-top border-light-2">
+835                                 <button v-if="selectedSchedule && selectedSchedule.id === sch.id" @click.stop="clearActiveSchedule" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 fw-bold font-xsmall bg-white">
+836                                     <i class="feather feather-eye-off me-1"></i> Tutup Rute
+837                                 </button>
+838                                 <button v-else @click.stop="viewScheduleOnMap(sch)" class="btn btn-sm btn-soft-gold rounded-pill px-3 py-1 fw-bold font-xsmall">
+839                                     <i class="feather feather-map me-1"></i> Pantau Rute
+840                                 </button>
+841                                 
+842                                 <button @click.stop="deleteSchedule(sch.id)" class="btn btn-sm btn-outline-danger border-0 rounded-circle p-2 d-flex align-items-center justify-content-center hover-scale shadow-sm bg-white" style="width:30px; height:30px;">
+843                                     <i class="feather feather-trash-2" style="font-size:12px;"></i>
+844                                 </button>
+845                             </div>
+846                         </div>
+847                     </div>
+848                 </div>
+849 
+850                 <!-- Sidebar Footer Action Panel -->
+851                 <div v-if="activeTab === 'leads' && orderedRoute.length === 0 && selectedRouteIds.length >= 2" class="p-4 border-top border-light-2 bg-white">
+852                     <button @click="handleGenerateRoute(true)" :disabled="isGeneratingRoute" class="btn btn-gold w-100 py-3 fw-bold rounded-4 shadow-sm animate__animated animate__pulse animate__infinite">
+853                         <span v-if="isGeneratingRoute">
+854                             <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> {{ t('DataJelajah.map_page.btn_generating') }}
+855                         </span>
+856                         <span v-else>
+857                             <i class="feather feather-zap me-1"></i> {{ t('DataJelajah.map_page.btn_generate') }}
+858                         </span>
+859                     </button>
+860                 </div>

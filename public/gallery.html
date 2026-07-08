@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AiWhat Promo Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #10b981;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .card-body {
+            padding: 20px;
+            text-align: center;
+        }
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .btn-download {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+        .btn-download:hover {
+            opacity: 0.9;
+        }
+        footer {
+            margin-top: 80px;
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AiWhat Content Hub</h1>
+            <p>Download semua gambar promosi premium Anda di bawah ini secara instan.</p>
+        </header>
+
+        <div class="gallery-grid">
+            <div class="card">
+                <img src="umroh.png" alt="Biro Umroh">
+                <div class="card-body">
+                    <span class="card-title">Biro Umroh</span>
+                    <a href="umroh.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="dealer-motor.png" alt="Dealer Motor">
+                <div class="card-body">
+                    <span class="card-title">Dealer Motor</span>
+                    <a href="dealer-motor.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="umkm-sukses.png" alt="UMKM Sukses">
+                <div class="card-body">
+                    <span class="card-title">UMKM Sukses</span>
+                    <a href="umkm-sukses.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="team-korporat.png" alt="Tim Korporat">
+                <div class="card-body">
+                    <span class="card-title">Tim Korporat</span>
+                    <a href="team-korporat.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="autopilot.png" alt="Autopilot">
+                <div class="card-body">
+                    <span class="card-title">Konsep Autopilot</span>
+                    <a href="autopilot.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="speed.png" alt="Speed">
+                <div class="card-body">
+                    <span class="card-title">Respon Cepat</span>
+                    <a href="speed.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="trust.png" alt="Trust">
+                <div class="card-body">
+                    <span class="card-title">Kepercayaan (Trust)</span>
+                    <a href="trust.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="scheduling.png" alt="Scheduling">
+                <div class="card-body">
+                    <span class="card-title">Penjadwalan (Scheduling)</span>
+                    <a href="scheduling.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="recovery.png" alt="Recovery">
+                <div class="card-body">
+                    <span class="card-title">Recovery Pesanan</span>
+                    <a href="recovery.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="global.png" alt="Global">
+                <div class="card-body">
+                    <span class="card-title">Global Scalability</span>
+                    <a href="global.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="connected-team.png" alt="Connected Team">
+                <div class="card-body">
+                    <span class="card-title">Tim Terkoneksi</span>
+                    <a href="connected-team.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="yes-moment.png" alt="Yes Moment">
+                <div class="card-body">
+                    <span class="card-title">Hasil (Yes Moment)</span>
+                    <a href="yes-moment.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="laundry.png" alt="Laundry">
+                <div class="card-body">
+                    <span class="card-title">Bisnis Laundry</span>
+                    <a href="laundry.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="promo-toko.png" alt="Toko">
+                <div class="card-body">
+                    <span class="card-title">Bisnis Toko</span>
+                    <a href="promo-toko.png" download class="btn-download">Download</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 AiWhat.in - Dibuat secara otomatis oleh AI</p>
+        </footer>
+    </div>
+</body>
+</html>

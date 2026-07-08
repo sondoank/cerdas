@@ -1,0 +1,11 @@
+{
+    "name": "AiDataSource",
+    "alias": "aidatasource",
+    "description": "AI Data Source module for custom API keys and knowledge base",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\AiDataSource\\Providers\\AiDataSourceServiceProvider"
+    ],
+    "files": []
+}

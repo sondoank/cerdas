@@ -1,0 +1,23 @@
+CONSOLE: Cache buster 2026-07-01
+CONSOLE: Vue Error: 9 SyntaxError: 9
+    at t2 (https://aiwhat.in/build/assets/app-DLaSkatf.js:118:592)
+    at d (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:1032)
+    at se (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:5199)
+    at fe (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:6735)
+    at Object.xe [as nextToken] (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:7246)
+    at h (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:10193)
+    at p (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:11298)
+    at Object.v [as parse] (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:11462)
+    at Zie (https://aiwhat.in/build/assets/app-DLaSkatf.js:120:521)
+    at lae (https://aiwhat.in/build/assets/app-DLaSkatf.js:124:2040)
+CONSOLE: Vue Error: 9 SyntaxError: 9
+    at t2 (https://aiwhat.in/build/assets/app-DLaSkatf.js:118:592)
+    at d (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:1032)
+    at se (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:5199)
+    at fe (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:6735)
+    at Object.xe [as nextToken] (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:7246)
+    at h (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:10193)
+    at p (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:11298)
+    at Object.v [as parse] (https://aiwhat.in/build/assets/app-DLaSkatf.js:119:11462)
+    at Zie (https://aiwhat.in/build/assets/app-DLaSkatf.js:120:521)
+    at lae (https://aiwhat.in/build/assets/app-DLaSkatf.js:124:2040)

@@ -1,0 +1,11 @@
+{
+    "name": "Diskon",
+    "alias": "diskon",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Diskon\\Providers\\DiskonServiceProvider"
+    ],
+    "files": []
+}

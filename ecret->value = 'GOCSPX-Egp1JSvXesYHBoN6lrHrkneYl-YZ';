@@ -1,0 +1,9 @@
+[90m= [39m[34;4mApp\Models\SystemSetting[39;24m {#7222
+    [34mid[39m: [35m6[39m,
+    [34mkey[39m: "[32mgoogle_client_secret[39m",
+    [34mvalue[39m: "[32mGOCSPX-RKGPX4KWoJGAc1PVGRoOd-_uvBV_[39m",
+    [34mdescription[39m: "[32mGoogle Client Secret for Local SEO Module[39m",
+    [34mcreated_at[39m: "[32m2026-01-17 23:30:12[39m",
+    [34mupdated_at[39m: "[32m2026-01-18 00:56:16[39m",
+  }
+

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body { background: #f0efe9; padding: 50px; font-family: sans-serif; }
+    </style>
+</head>
+<body>
+    <div class="mermaid">
+        graph LR
+        %% Styles
+        classDef default fill:#405f41,stroke:#304a31,stroke-width:2px,color:#fff,rx:10px,ry:10px;
+        classDef diamond fill:#cf642d,stroke:#a64f22,stroke-width:2px,color:#fff;
+        classDef circle fill:#405f41,stroke:#304a31,stroke-width:2px,color:#fff;
+        
+        START{"START"}:::diamond
+        END_NODE{"END"}:::diamond
+        REPEAT(("Repeat<br>Order")):::circle
+
+        START --> H1["Customer Submits<br>Design"]
+        START --> H2["Customer Request<br>Design"]
+        H1 --> H3["Design Meets<br>Requirements?"]
+        H2 --> H3
+        H3 -->|No| H4["Request Design<br>Revision"]
+        H4 --> END_NODE
+        H3 -->|Yes| P1["Proceed to<br>Pricing"]
+        P1 --> P2["Quote Sent to<br>Customer"]
+        P2 --> P3["Start Product<br>Production"]
+        P3 --> P4["Shipped to<br>Customer"]
+        P4 --> REPEAT
+        REPEAT --> START
+    </div>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'base', flowchart: { curve: 'step' } });
+    </script>
+</body>
+</html>

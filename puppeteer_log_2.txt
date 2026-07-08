@@ -1,0 +1,3 @@
+CONSOLE: Cache buster 2026-07-01
+CONSOLE: Vue Error: SyntaxError: 9 https://vuejs.org/error-reference/#runtime-1
+CONSOLE: Vue Error: SyntaxError: 9 https://vuejs.org/error-reference/#runtime-1

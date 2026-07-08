@@ -1,0 +1,67 @@
+
+const handlePriceInput = (e) => {
+    let val = e.target.value.replace(/\D/g, ''); // keep only digits
+    if (val) {
+        form.price = parseInt(val, 10);
+        displayPrice.value = val.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    } else {
+        form.price = '';
+        displayPrice.value = '';
+    }
+};
+
+const handleCostPriceInput = (e) => {
+    let val = e.target.value.replace(/\D/g, ''); // keep only digits
+    if (val) {
+        form.cost_price = parseInt(val, 10);
+        displayCostPrice.value = val.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    } else {
+        form.cost_price = '';
+        displayCostPrice.value = '';
+    }
+};
+
+const handleFileUpload = (e) => {
+    const files = Array.from(e.target.files);
+    if (!files.length) return;
+    let totalImages = previewImages.value.length + files.length;
+    if (totalImages > 5) {
+        Swal.fire(t('tokoPintar.products.swal_limit_reached'), t('tokoPintar.products.swal_max_5_photos'), 'warning');
+        files.splice(5 - previewImages.value.length); // keep only up to 5
+    }
+
+    files.forEach(file => {
+        reader.readAsDataURL(file);
+    });
+    
+    // Reset file input value so same files can be triggered again if needed
+    e.target.value = '';
+};
+
+    const img = previewImages.value[index];
+    if (img.isExisting) {
+        // Remove from existing gallery
+        form.existing_gallery = form.existing_gallery.filter(url => url !== img.url);
+    } else {
+        // Remove from form.images array
+        const fileIndex = form.images.findIndex(f => f === img.file);
+        if (fileIndex !== -1) {
+            form.images.splice(fileIndex, 1);
+    }
+    // Remove from preview
+    previewImages.value.splice(index, 1);
+};
+
+const addVariant = () => {
+    let basePrice = form.price || 0;
+    let basePriceStr = basePrice ? basePrice.toString().replace(/\D/g, '') : '';
+    form.variants.push({ 
+        name: '', 
+        price: basePrice, 
+        displayPrice: basePriceStr ? basePriceStr.replace(/\B(?=(\d{3})+(?!\d))/g, ".") : '',
+        stock: form.stock || 0 
+    });
+};
+
+const handleVariantPriceInput = (e, idx) => {
+    let val = e.target.va

@@ -1,0 +1,14 @@
+CONSOLE: Cache buster 2026-07-01
+CONSOLE: Vue Error: Ziggy error: route 'set-locale' is not in the route list. Error: Ziggy error: route 'set-locale' is not in the route list.
+    at new yie (https://aiwhat.in/build/assets/app-C049qFPI.js:110:10972)
+    at xie (https://aiwhat.in/build/assets/app-C049qFPI.js:110:16865)
+    at Proxy.n (https://aiwhat.in/build/assets/app-C049qFPI.js:110:16951)
+    at Proxy.vVe (https://aiwhat.in/build/assets/app-C049qFPI.js:1709:48752)
+    at Eb (https://aiwhat.in/build/assets/app-C049qFPI.js:15:34356)
+    at um.ue [as fn] (https://aiwhat.in/build/assets/app-C049qFPI.js:15:25594)
+    at um.run (https://aiwhat.in/build/assets/app-C049qFPI.js:10:1808)
+    at M (https://aiwhat.in/build/assets/app-C049qFPI.js:15:26005)
+    at L (https://aiwhat.in/build/assets/app-C049qFPI.js:15:24522)
+    at I (https://aiwhat.in/build/assets/app-C049qFPI.js:15:24289)
+CONSOLE: [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o
+CONSOLE: [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o

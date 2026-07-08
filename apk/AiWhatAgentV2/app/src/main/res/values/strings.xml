@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">AiWhat Agent V2</string>
+    <string name="accessibility_service_description">This service is required for AiWhat Agent V2 to automate sending WhatsApp messages on your behalf.</string>
+</resources>

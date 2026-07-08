@@ -1,0 +1,24 @@
+npm warn config init.module Use `--init-module` instead.
+
+> build
+> vite build
+
+vite v5.4.11 building for production...
+transforming...
+Browserslist: browsers data (caniuse-lite) is 13 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 102 modules transformed.
+x Build failed in 5.33s
+error during build:
+[vite]: Rollup failed to resolve import "/images/qris_sony_crm.png" from "/www/wwwroot/aiwhat.in/aiweb/Modules/Users/Pages/TopupInstruction.vue".
+This is most likely unintended because it can break your application at runtime.
+If you do want to externalize this module explicitly add it to
+`build.rollupOptions.external`
+    at viteWarn (file:///www/wwwroot/aiwhat.in/aiweb/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:65589:17)
+    at onRollupWarning (file:///www/wwwroot/aiwhat.in/aiweb/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:65621:5)
+    at onwarn (file:///www/wwwroot/aiwhat.in/aiweb/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:65284:7)
+    at file:///www/wwwroot/aiwhat.in/aiweb/node_modules/rollup/dist/es/shared/node-entry.js:19475:13
+    at Object.logger [as onLog] (file:///www/wwwroot/aiwhat.in/aiweb/node_modules/rollup/dist/es/shared/node-entry.js:21201:9)
+    at ModuleLoader.handleInvalidResolvedId (file:///www/wwwroot/aiwhat.in/aiweb/node_modules/rollup/dist/es/shared/node-entry.js:20090:26)
+    at file:///www/wwwroot/aiwhat.in/aiweb/node_modules/rollup/dist/es/shared/node-entry.js:20048:26

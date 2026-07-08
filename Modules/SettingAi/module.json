@@ -1,0 +1,11 @@
+{
+    "name": "SettingAi",
+    "alias": "settingai",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\SettingAi\\Providers\\SettingAiServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,30 @@
+npm warn config init.module Use `--init-module` instead.
+
+> build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 96 modules transformed.
+x Build failed in 3.85s
+error during build:
+[vite:vue] [vue/compiler-sfc] Unexpected token (81:10)
+
+/www/wwwroot/aiwhat.in/aiweb/Modules/Landingpage/Pages/TokoPintar/Settings.vue
+596|          let pList = components.find(c => c.type === 'product_list');
+597|          
+598|          } catch (e) { console.error("ONMOUNTED ERROR:", e); } if (pList) {
+   |            ^
+599|              formInfo.name = props.storeLp.title || '';
+600|              formInfo.url = props.storeLp.url || '';
+file: /www/wwwroot/aiwhat.in/aiweb/Modules/Landingpage/Pages/TokoPintar/Settings.vue:81:10
+    at constructor (/www/wwwroot/aiwhat.in/aiweb/node_modules/@babel/parser/lib/index.js:359:19)
+    at Parser.raise (/www/wwwroot/aiwhat.in/aiweb/node_modules/@babel/parser/lib/index.js:3266:19)
+    at Parser.unexpected (/www/wwwroot/aiwhat.in/aiweb/node_modules/@babel/parser/lib/index.js:3286:16)
+    at Parser.parseExprAtom (/www/wwwroot/aiwhat.in/aiweb/node_modules/@babel/parser/lib/index.js:10983:16)
+    at Parser.parseExprSubscripts (/www/wwwroot/aiwhat.in/aiweb/node_modules/@babel/parser/lib/index.js:10615:23)
+    at Parser.parseUpdate (/www/wwwroot/aiwhat.in/aiweb/node_modules/@babel/parser/lib/index.js:10600:21)
+    at Parser.parseMaybeUnary (/www/wwwroot/aiwhat.in/aiweb/node_modules/@babel/parser/lib/index.js:10580:23)
+    at Parser.parseMaybeUnaryOrPrivate (/www/wwwroot/aiwhat.in/aiweb/node_modules/@babel/parser/lib/index.js:10434:61)
+    at Parser.parseExprOps (/www/wwwroot/aiwhat.in/aiweb/node_modules/@babel/parser/lib/index.js:10439:23)
+    at Parser.parseMaybeConditional (/www/wwwroot/aiwhat.in/aiweb/node_modules/@babel/parser/lib/index.js:10416:23)

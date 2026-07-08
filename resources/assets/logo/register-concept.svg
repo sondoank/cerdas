@@ -1,0 +1,12 @@
+<svg width="500" height="500" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="500" height="500" fill="#F3F4F6"/>
+  <circle cx="250" cy="200" r="80" fill="#4ADE80"/>
+  <path d="M150 380C150 324.772 194.772 280 250 280C305.228 280 350 324.772 350 380V420H150V380Z" fill="#3B82F6"/>
+  <rect x="230" y="100" width="180" height="120" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="4"/>
+  <rect x="250" y="120" width="140" height="10" rx="5" fill="#E5E7EB"/>
+  <rect x="250" y="140" width="100" height="10" rx="5" fill="#E5E7EB"/>
+  <rect x="250" y="160" width="120" height="10" rx="5" fill="#E5E7EB"/>
+  <circle cx="390" cy="240" r="20" fill="#FBBF24"/>
+  <path d="M380 240L386 246L400 232" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50%" y="460" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#6B7280">Join Us Today!</text>
+</svg>

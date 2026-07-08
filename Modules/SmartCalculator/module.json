@@ -1,0 +1,11 @@
+{
+    "name": "SmartCalculator",
+    "alias": "smartcalculator",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\SmartCalculator\\Providers\\SmartCalculatorServiceProvider"
+    ],
+    "files": []
+}
